@@ -1,40 +1,35 @@
 using System;
-using System.Collections.Generic;
 
-public class ListingActivity : Activity
+// Atividade extra: escaneamento corporal guiado.
+public class BodyScanActivity : Activity
 {
-    private readonly RandomPool _prompts = new RandomPool(new[]
+    private readonly string[] _steps =
     {
-        "Quem são as pessoas que você aprecia?",
-        "Quais são seus pontos fortes pessoais?",
-        "Quem são as pessoas que você ajudou esta semana?",
-        "Quando você sentiu o Espírito Santo neste mês?",
-        "Quem são alguns dos seus heróis pessoais?"
-    });
+        "Sinta o contato dos seus pés com o chão e relaxe-os.",
+        "Relaxe as pernas, das panturrilhas até as coxas.",
+        "Solte a tensão do abdômen e do quadril.",
+        "Relaxe as costas, vértebra por vértebra.",
+        "Solte os ombros, afastando-os das orelhas.",
+        "Relaxe os braços, as mãos e cada um dos dedos.",
+        "Solte o maxilar, a testa e a região dos olhos.",
+        "Perceba seu corpo inteiro, calmo e em paz."
+    };
 
-    public ListingActivity() : base(
-        "Atividade de Listagem",
-        "Esta atividade ajudará você a refletir sobre as coisas boas da sua vida, fazendo com que você liste o máximo de coisas que puder em uma determinada área.")
+    public BodyScanActivity() : base(
+        "Atividade de Escaneamento Corporal",
+        "Esta atividade ajudará você a perceber e soltar a tensão do corpo, passando atenção por cada região, dos pés à cabeça.")
     { }
 
     protected override void Execute()
     {
-        Console.WriteLine("Liste o máximo de itens que puder a partir do seguinte tema:\n");
-        Console.WriteLine($"  --- {_prompts.Next()} ---\n");
-        Console.Write("Você pode começar em: ");
-        ShowCountdown(5);
-        Console.WriteLine("\n\nComece a listar! (digite um item e pressione Enter)");
-
-        List<string> items = new List<string>();
-        // Observação: se o tempo acabar enquanto você digita, o último item ainda conta.
+        int i = 0;
         while (HasTimeLeft)
         {
-            Console.Write("> ");
-            string item = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(item))
-                items.Add(item.Trim());
+            Console.WriteLine(_steps[i % _steps.Length]);
+            Console.Write("  ");
+            ShowCountdown(Math.Min(8, Math.Max(1, SecondsLeft)));
+            Console.WriteLine("\n");
+            i++;
         }
-
-        Console.WriteLine($"\nVocê listou {items.Count} iten(s)!");
     }
 }
